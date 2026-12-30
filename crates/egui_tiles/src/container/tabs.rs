@@ -2,8 +2,8 @@ use egui::{NumExt as _, Rect, Vec2, scroll_area::ScrollBarVisibility, vec2};
 
 use crate::behavior::{EditAction, LayoutContext, TabState};
 use crate::{
-    Behavior, ContainerInsertion, DropContext, InsertionPoint, SimplifyAction, TileId, Tiles, Tree,
-    is_being_dragged,
+    Behavior, ContainerInsertion, ContainerKind, DropContext, InsertionPoint, SimplifyAction,
+    TileId, Tiles, Tree, is_being_dragged,
 };
 
 /// A container with tabs. Only one tab is open (active) at a time.
@@ -456,6 +456,10 @@ impl Tabs {
 
         // -----------
         // Drop zones:
+
+        if !behavior.allows_drop_on_tile(tile_id, ContainerKind::Tabs) {
+            return next_active;
+        }
 
         let preview_thickness = 6.0;
         let after_rect = |rect: Rect| {

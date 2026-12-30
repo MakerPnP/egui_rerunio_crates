@@ -331,7 +331,9 @@ impl DropContext {
             return;
         }
 
-        if tile.kind() != Some(ContainerKind::Horizontal) {
+        if tile.kind() != Some(ContainerKind::Horizontal)
+            && behavior.allows_drop_on_tile(parent_id, ContainerKind::Horizontal)
+        {
             self.suggest_rect(
                 InsertionPoint::new(parent_id, ContainerInsertion::Horizontal(0)),
                 rect.split_left_right_at_fraction(0.5).0,
@@ -342,7 +344,9 @@ impl DropContext {
             );
         }
 
-        if tile.kind() != Some(ContainerKind::Vertical) {
+        if tile.kind() != Some(ContainerKind::Vertical)
+            && behavior.allows_drop_on_tile(parent_id, ContainerKind::Vertical)
+        {
             self.suggest_rect(
                 InsertionPoint::new(parent_id, ContainerInsertion::Vertical(0)),
                 rect.split_top_bottom_at_fraction(0.5).0,
@@ -353,11 +357,13 @@ impl DropContext {
             );
         }
 
-        self.suggest_rect(
-            InsertionPoint::new(parent_id, ContainerInsertion::Tabs(usize::MAX)),
-            rect.split_top_bottom_at_y(rect.top() + behavior.tab_bar_height(style))
-                .1,
-        );
+        if behavior.allows_drop_on_tile(parent_id, ContainerKind::Tabs) {
+            self.suggest_rect(
+                InsertionPoint::new(parent_id, ContainerInsertion::Tabs(usize::MAX)),
+                rect.split_top_bottom_at_y(rect.top() + behavior.tab_bar_height(style))
+                    .1,
+            );
+        }
     }
 
     fn suggest_rect(&mut self, insertion: InsertionPoint, preview_rect: Rect) {
