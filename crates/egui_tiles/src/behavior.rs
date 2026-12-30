@@ -101,7 +101,7 @@ pub trait Behavior<Pane> {
     /// The title of a pane tab.
     fn tab_title_for_pane(&mut self, pane: &Pane) -> WidgetText;
 
-    /// The cursor icon when hovering over a tab.
+    /// The cursor icon when hovering over a tab, or over the draggable background of a tab bar.
     fn tab_hover_cursor_icon(&self) -> egui::CursorIcon {
         egui::CursorIcon::Grab
     }

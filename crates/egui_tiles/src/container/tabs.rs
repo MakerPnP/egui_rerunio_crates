@@ -392,7 +392,7 @@ impl Tabs {
                             let sense = egui::Sense::click_and_drag();
                             if ui
                                 .interact(ui.max_rect(), ui.scope_id().with("background"), sense)
-                                .on_hover_cursor(egui::CursorIcon::Grab)
+                                .on_hover_cursor(behavior.tab_hover_cursor_icon())
                                 .drag_started()
                             {
                                 behavior.on_edit(EditAction::TileDragged);
