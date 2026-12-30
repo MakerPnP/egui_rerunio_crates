@@ -577,7 +577,14 @@ pub trait Behavior<Pane> {
 }
 
 /// How many columns should we use to fit `n` children in a grid?
-fn num_columns_heuristic(n: usize, size: Vec2, gap: f32, desired_aspect: f32) -> usize {
+///
+/// This is what [`Behavior::grid_auto_column_count`] uses by default, with
+/// [`Behavior::ideal_tile_aspect_ratio`] as the `desired_aspect` (width / height).
+/// Use it to predict the layout of a [`crate::GridLayout::Auto`] grid without showing it.
+///
+/// `size` is the available space for the whole grid,
+/// and `gap` is the distance between each column and row.
+pub fn num_columns_heuristic(n: usize, size: Vec2, gap: f32, desired_aspect: f32) -> usize {
     let mut best_loss = f32::INFINITY;
     let mut best_num_columns = 1;
 
