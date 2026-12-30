@@ -423,13 +423,30 @@ pub trait Behavior<Pane> {
         8.0
     }
 
-    /// The background color of the tab bar.
+    /// The background color of all tab bars.
+    ///
+    /// Use [`Self::tab_bar_color_of_tile`] to give tab bars different colors.
     fn tab_bar_color(&self, visuals: &Visuals) -> Color32 {
         if visuals.dark_mode {
             visuals.extreme_bg_color
         } else {
             (Rgba::from(visuals.panel_fill) * Rgba::from_gray(0.8)).into()
         }
+    }
+
+    /// The background color of the tab bar of the [`crate::Tabs`] container `tile_id`.
+    ///
+    /// This is called while the container is being shown, during which neither it nor the
+    /// containers it is in can be found in `tiles`. Its children can.
+    ///
+    /// Default: [`Self::tab_bar_color`], i.e. the same color for every tab bar.
+    fn tab_bar_color_of_tile(
+        &self,
+        visuals: &Visuals,
+        _tiles: &Tiles<Pane>,
+        _tile_id: TileId,
+    ) -> Color32 {
+        self.tab_bar_color(visuals)
     }
 
     /// The background color of a tab.

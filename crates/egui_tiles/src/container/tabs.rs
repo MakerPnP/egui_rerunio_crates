@@ -332,8 +332,8 @@ impl Tabs {
         let mut button_rects = ahash::HashMap::default();
         let mut dragged_index = None;
 
-        ui.painter()
-            .rect_filled(ui.max_rect(), 0.0, behavior.tab_bar_color(ui.visuals()));
+        let tab_bar_color = behavior.tab_bar_color_of_tile(ui.visuals(), &tree.tiles, tile_id);
+        ui.painter().rect_filled(ui.max_rect(), 0.0, tab_bar_color);
 
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let scroll_state_id = ui.make_persistent_id(tile_id);
