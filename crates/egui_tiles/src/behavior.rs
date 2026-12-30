@@ -578,6 +578,17 @@ pub trait Behavior<Pane> {
         true
     }
 
+    /// Can a tile be dropped while the pointer is outside of the tree?
+    ///
+    /// If `true`, the tile is dropped at the closest place inside of the tree.
+    /// If `false`, no drop is offered while the pointer is outside of the tree,
+    /// and releasing the tile there leaves it where it was.
+    ///
+    /// Default: `true`.
+    fn allows_drops_outside_tree(&self) -> bool {
+        true
+    }
+
     /// Should `Ctrl+Tab` and `Ctrl+Shift+Tab` cycle the active tab of the hovered tab container?
     ///
     /// The innermost [`crate::Tabs`] container under the pointer is the one that cycles.
