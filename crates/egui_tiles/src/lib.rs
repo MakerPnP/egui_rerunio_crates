@@ -128,7 +128,7 @@ mod tile;
 mod tiles;
 mod tree;
 
-pub use behavior::{Behavior, EditAction, TabState};
+pub use behavior::{Behavior, EditAction, TabState, num_columns_heuristic};
 pub use container::{Container, ContainerKind, Grid, GridLayout, Linear, LinearDir, Shares, Tabs};
 pub use tile::{Tile, TileId};
 pub use tiles::Tiles;
