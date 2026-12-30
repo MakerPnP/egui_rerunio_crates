@@ -334,6 +334,11 @@ impl<Pane> Tree<Pane> {
         if self.width.is_finite() {
             rect.set_width(self.width);
         }
+        drop_context.enabled = behavior.allows_drops_outside_tree()
+            || drop_context
+                .mouse_pos
+                .is_none_or(|mouse_pos| rect.contains(mouse_pos));
+
         if layout_tiles(&mut self.tiles, self.root, behavior, ui.style(), rect) {
             behavior.on_edit(EditAction::TabSelected);
         }
