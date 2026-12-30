@@ -3,7 +3,7 @@ use egui::{
     Visuals, WidgetInfo, WidgetText, vec2,
 };
 
-use super::{SimplificationOptions, Tile, TileId, Tiles, UiResponse};
+use super::{ContainerKind, SimplificationOptions, Tile, TileId, Tiles, UiResponse};
 
 /// The kind of edit that triggered the call to [`Behavior::on_edit`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -548,6 +548,24 @@ pub trait Behavior<Pane> {
     ///
     /// Default: `true` (all tiles are draggable).
     fn is_tile_draggable(&self, _tiles: &Tiles<Pane>, _tile_id: TileId) -> bool {
+        true
+    }
+
+    /// Can a dragged tile be dropped on `tile_id`, joining it in a container of the given `kind`?
+    ///
+    /// * [`ContainerKind::Horizontal`]: to the left or right of the tile
+    /// * [`ContainerKind::Vertical`]: above or below the tile
+    /// * [`ContainerKind::Tabs`]: in the same tab container as the tile or,
+    ///   if the tile is a tab container, among its tabs (which includes reordering them)
+    ///
+    /// A drop that is not allowed is not offered to the user:
+    /// the closest one that is allowed is offered instead.
+    ///
+    /// This is not called for the places between the children of a [`crate::Linear`] container,
+    /// nor for the cells of a [`crate::Grid`]. Those are always offered.
+    ///
+    /// Default: `true` (tiles can be dropped anywhere).
+    fn allows_drop_on_tile(&self, _tile_id: TileId, _kind: ContainerKind) -> bool {
         true
     }
 
